@@ -2,7 +2,13 @@
 
 This document defines standard operating procedures, environmental constraints, and coding standards for AI coding agents working in `tin+topo's` repositories.
 
-These instructions are intended for Codex in VS Code and may also be followed by other coding agents such as Cline or Gemini.
+These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini.
+
+## Cursor and Grok
+
+- Cursor with Grok is the working agent in Cursor. The thread name is this repository's folder name. Role details: `../../AGENT_ROLES.md`.
+- Cursor loads this file and `.cursor/rules/`. Grok CLI also loads `~/.grok/AGENTS.md`.
+- Shared rules belong here. Claude-only notes belong in `CLAUDE.md`.
 
 ## Primary Objective
 
@@ -116,9 +122,11 @@ A task is complete when the requested direct edits are made and the response inc
 
 ## Python Environment and Commands
 
-- **Python Version:** 3.11 (as specified in `.devcontainer/devcontainer.json`).
-- **Package Manager:** pip. Dev tools: ruff (linting) and pytest (when tests exist).
-- **Install Dependencies:** Only when the user asks for setup or approves the install: `pip install -r requirements.txt` (production) and `pip install -r requirements-dev.txt` (development, includes JupyterLab).
+- **Python Version:** 3.11 (`.python-version` and `.devcontainer/devcontainer.json`).
+- **Virtual environments:** `.venv` is the WSL/Linux environment (`bin/python`). `venv` is the Windows environment (`Scripts\python.exe`). Keep both. A virtual environment built on one OS does not run on the other, and both directories are gitignored. Create them with Python 3.11: `uv venv --python 3.11 --seed .venv` in WSL, and `uv venv --python 3.11 --seed venv` in Windows.
+- **Package Manager:** pip from the environment for the OS you are using. Dev tools: ruff (linting) and pytest (when tests exist).
+- **Install Dependencies:** Only when the user asks for setup or approves the install. Use that environment's Python: `python -m pip install -r requirements.txt` (production) and `python -m pip install -r requirements-dev.txt` (development, includes JupyterLab).
+- **Node.js:** The web app uses `package-lock.json`. Run `npm ci`, then `node scripts/link-node-platforms.mjs`. The link script adds the other OS's esbuild and rollup binaries and Windows command shims so one `node_modules` tree works in both WSL and Windows. Node.js has to be installed on each OS.
 - **Run Code:** Notebooks with `jupyter lab`; scripts with `python scripts/my_script.py` or through scheduled tasks; tests with `pytest`.
 - **Lint:** `ruff check .` (ruff enforces PEP 8 conventions).
 - **Test Changes:** Test changes in notebooks or scripts before committing.

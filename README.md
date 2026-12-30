@@ -65,8 +65,54 @@ npm ci
 node scripts/link-node-platforms.mjs
 npm run lint
 npm run typecheck
+npm test
 npm run build
 ```
+
+The shared setup used by Codespaces, Cursor cloud agents, the dev container, and CI is:
+
+```sh
+bash scripts/setup.sh
+```
+
+Node is pinned to 26.15.1 in `.nvmrc` and `.node-version`. Preview the app with `npm run dev -- --host 0.0.0.0 --port 5173`.
+
+---
+
+## Development environments
+
+The same setup script, `scripts/setup.sh`, prepares Codespaces, Cursor cloud agents, CI, and a local dev container.
+
+### Phone: GitHub Codespaces
+
+1. In the phone browser, open this repository on GitHub.
+2. Choose **Code**, then **Codespaces**, then create a codespace on the branch you want.
+3. Wait for the container to finish `scripts/setup.sh`.
+4. Start the app with `npm run dev -- --host 0.0.0.0 --port 5173` if it is not already running.
+5. Open the **Ports** tab and open port 5173 in the browser. The forwarded address looks like `https://<codespace>-5173.app.github.dev`.
+
+Codespaces uses `.devcontainer/devcontainer.json`. Keep the codespace stopped when you are not using it.
+
+### Cursor cloud agents
+
+`.cursor/environment.json` runs `scripts/setup.sh` and starts the Vite dev server on port 5173. Agents can recheck with `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`.
+
+### Windows PC: WSL2 and Reopen in Container
+
+1. Install Docker Desktop with the WSL2 backend, plus VS Code or Cursor with the Dev Containers extension.
+2. Clone this repository inside the WSL2 filesystem, not under `/mnt/c`.
+3. Open that folder and run **Dev Containers: Reopen in Container**.
+4. After the container starts, run `npm run dev -- --host 0.0.0.0 --port 5173` and open the forwarded port 5173 preview.
+
+The Windows host does not need a separate Node install for this path.
+
+### Secrets
+
+Do not commit secrets or `.env`.
+
+- Local Vite values live only in a gitignored `.env` copied from `.env.example`: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+- `FBI_CRIME_API_KEY` lives only in Supabase secrets. Do not put it in `.env` or any `VITE_*` variable.
+- GitHub Codespaces, Cursor cloud agents, and CI do not need these values to lint, typecheck, test, or build.
 
 ---
 
@@ -88,4 +134,4 @@ Please refer to [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for specific i
 ## Point of Contact
 
 * **Project Owner:** Colin T. Stiles | cts@tinandtopo.com
-* **Last Updated:** 2026-12-03
+* **Last Updated:** 2026-12-30

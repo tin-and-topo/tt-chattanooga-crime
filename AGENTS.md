@@ -2,6 +2,30 @@
 
 This document defines standard operating procedures, environmental constraints, and coding standards for AI coding agents working in `tin+topo's` repositories.
 
+## This repository
+
+Chattanooga crime map: Vite + React + TypeScript, MapLibre, and a Supabase Edge Function.
+
+### Setup, build, test, preview
+
+- Shared setup: `bash scripts/setup.sh`. Codespaces, the dev container, Cursor cloud agents, and CI all use this script. It installs Node 26.15.1 when needed and runs `npm ci`. Install failures must fail the command.
+- Node pin: `.nvmrc` and `.node-version`. `package.json` `engines.node` and `packageManager` match that pin.
+- After setup: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+- Local preview: `npm run dev -- --host 0.0.0.0 --port 5173`. Production build output is `dist/`.
+- Dual WSL/Windows `node_modules`: after `npm ci`, `node scripts/link-node-platforms.mjs` if both operating systems share one tree.
+
+### Secrets
+
+- Copy `.env.example` to a gitignored `.env` for local Vite values only: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+- Keep `FBI_CRIME_API_KEY` in Supabase secrets (`supabase secrets set`). Never put it in `.env`, source, or any `VITE_*` variable.
+- Do not commit `.env`, credentials, or tokens.
+
+### Do not touch
+
+- Do not change a hosting build command or output directory unless Colin asks.
+- Do not commit `data/raw/` downloads, large spatial binaries, `node_modules/`, or `dist/`.
+- Do not rewrite the map UI or GIS notebooks unless the task asks for that work.
+
 These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini.
 
 ## Cursor and Grok

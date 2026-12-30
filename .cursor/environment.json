@@ -1,0 +1,10 @@
+{
+  "install": "repo='' && for candidate in . /agent/repos/tt-chattanooga-crime /workspace; do if [ -f \"$candidate/scripts/setup.sh\" ]; then repo=\"$candidate\"; break; fi; done && if [ -z \"$repo\" ]; then echo 'scripts/setup.sh not found' >&2; exit 1; fi && bash \"$repo/scripts/setup.sh\"",
+  "start": "repo='' && for candidate in . /agent/repos/tt-chattanooga-crime /workspace; do if [ -f \"$candidate/package.json\" ]; then repo=\"$candidate\"; break; fi; done && if [ -z \"$repo\" ]; then echo 'package.json not found' >&2; exit 1; fi && cd \"$repo\" && bash scripts/with-node.sh npm run dev -- --host 0.0.0.0 --port 5173",
+  "ports": [
+    {
+      "name": "vite-preview",
+      "port": 5173
+    }
+  ]
+}

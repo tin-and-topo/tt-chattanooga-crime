@@ -1,27 +1,37 @@
 {
-  "name": "tin+topo Environment",
-  "image": "mcr.microsoft.com/devcontainers/python:3.11",
-  "remoteUser": "vscode",
-
+  "name": "tin+topo Chattanooga crime",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    }
+  },
+  "remoteUser": "node",
+  "postCreateCommand": "bash scripts/setup.sh",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite preview",
+      "onAutoForward": "openPreview",
+      "requireLocalPort": false
+    }
+  },
   "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
     "vscode": {
       "extensions": [
-        "OpenAI.chatgpt",
-        "Google.geminicodeassist",
+        "dbaeumer.vscode-eslint",
         "ms-python.python",
         "ms-python.vscode-pylance",
         "ms-toolsai.jupyter",
         "charliermarsh.ruff",
-        "mechatroner.rainbow-csv",
         "GitHub.vscode-pull-request-github",
         "github.vscode-github-actions",
         "redhat.vscode-yaml",
-        "DavidAnson.vscode-markdownlint",
-        "EditorConfig.EditorConfig",
-        "ms-azuretools.vscode-containers"
+        "EditorConfig.EditorConfig"
       ]
     }
-  },
-
-  "postCreateCommand": "python -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install --no-cache-dir -r requirements-dev.txt && npm ci"
+  }
 }

@@ -56,7 +56,7 @@ export default function Map() {
       style: basemap.url,
       center: CHATTANOOGA_CENTER,
       zoom: INITIAL_ZOOM,
-      attributionControl: true,
+      attributionControl: {},
     });
 
     mapRef.current.addControl(new maplibregl.NavigationControl(), 'top-right');
